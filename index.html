@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>재활프로그램 개발</title>
+<title>기억력 재활 게임</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f4f8ff;color:#14285a;font-family:Arial,"Noto Sans KR",sans-serif}
@@ -416,6 +416,85 @@ button,input{font-size:18px}
   #answers .answer{font-size:17px!important}
 }
 
+
+/* V12: 프로그램 목적/대상 안내 및 게임 선택 카드 제목 가독성 */
+#programIntro .intro-wrap{max-width:760px;padding:36px;text-align:left}
+#programIntro .title{text-align:center;margin:0 0 24px;font-size:36px}
+#programIntro .intro-panel{background:#f4f7fd;border:2px solid #dce6f5;border-radius:18px;padding:22px 24px;margin:14px 0}
+#programIntro .intro-panel h3{font-size:27px;line-height:1.4;color:#203762;margin:0 0 10px;font-weight:900;word-break:keep-all}
+#programIntro .intro-panel p{font-size:22px;line-height:1.65;color:#263858;margin:0;font-weight:700;word-break:keep-all;overflow-wrap:break-word}
+#programIntro .intro-panel p+p{margin-top:8px}
+#programIntro .intro-note{font-size:18px;line-height:1.6;color:#526484;margin:18px 0 24px;word-break:keep-all;overflow-wrap:break-word}
+#programIntro .intro-actions .primary{min-height:60px;font-size:22px!important;padding:16px 36px}
+#gameSelect .game-select{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:18px;align-items:stretch}
+#gameSelect .game-card{min-width:0;padding:24px 26px;text-align:left}
+#gameSelect .game-card strong{font-size:26px!important;white-space:nowrap;word-break:keep-all;line-height:1.4;margin:10px 0 8px}
+#gameSelect .game-card p{word-break:keep-all;overflow-wrap:break-word;line-height:1.6!important}
+#gameSelect .game-card:last-child{grid-column:auto;justify-self:stretch;width:100%}
+@media(max-width:760px){
+  #gameSelect .wrap{padding:24px 18px!important}
+  #gameSelect .game-select{grid-template-columns:minmax(0,1fr)!important;gap:12px;margin:22px 0}
+  #gameSelect .game-card{padding:16px 18px}
+  #gameSelect .game-card:last-child{grid-column:auto;width:100%;justify-self:stretch}
+  #gameSelect .game-icon{font-size:36px}
+  #gameSelect .game-card strong{font-size:25px!important;margin:8px 0 6px}
+  #programIntro .intro-wrap{padding:24px 18px}
+  #programIntro .title{font-size:32px!important;margin-bottom:18px}
+  #programIntro .intro-panel{padding:18px 16px}
+  #programIntro .intro-panel h3{font-size:24px}
+  #programIntro .intro-panel p{font-size:20px}
+  #programIntro .intro-note{font-size:17px}
+  #programIntro .intro-actions .primary{width:100%}
+}
+@media(max-width:360px){
+  #gameSelect .wrap{padding:20px 12px!important}
+  #gameSelect .game-card{padding:14px 12px}
+  #gameSelect .game-card strong{font-size:23px!important}
+}
+
+
+/* V13: scoped fixes for the requested easy levels only */
+#cubeGame.cube-fixed-view #cubeTargetCanvas{cursor:default}
+#cubeGame.cube-fixed-view #cubeWorkCanvas{cursor:pointer}
+#objectGame.object-stable-layout .memory-center{justify-content:flex-start;min-width:0}
+#objectGame.object-stable-layout .memory-board{width:100%;min-width:0}
+#objectGame.object-stable-layout #objectPhase{width:100%;min-height:76px;display:flex;align-items:center;justify-content:center;text-align:center}
+#objectGame.object-stable-layout #objectTimer{min-height:1.5em;line-height:1.5}
+#objectGame.object-stable-layout #objectBoard{width:100%;align-content:center}
+#objectGame.object-stable-layout .object-empty-slot{visibility:hidden;pointer-events:none}
+#objectGame.object-stable-layout #objectChoices{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important}
+#objectGame.object-stable-layout[data-option-count="4"] #objectChoices{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+#objectGame.object-stable-layout #objectChoices .memory-choice{width:100%;min-width:0!important;display:flex;align-items:center;justify-content:center}
+#objectGame.object-stable-layout #objectChoices .memory-choice .emoji{font-size:clamp(30px,5.8vw,50px)!important;line-height:1.15;margin:0!important}
+@media(max-width:600px){
+ #objectGame.object-stable-layout #objectBoard{padding:12px;gap:8px}
+ #objectGame.object-stable-layout #objectBoard .object-card{width:clamp(58px,20vw,98px)!important;height:clamp(58px,20vw,98px)!important;flex:0 0 auto}
+ #objectGame.object-stable-layout #objectBoard .object-card .emoji{font-size:clamp(32px,10vw,47px)!important}
+ #objectGame.object-stable-layout #objectChoices .memory-choice{min-height:80px!important;padding:4px 2px!important}
+ #objectGame.object-stable-layout #objectPhase{min-height:84px}
+}
+
+
+/* V14 순서 기억 페그보드: 독립 스타일 */
+#pegboardGame .wrap{max-width:900px;min-width:0;padding-bottom:24px}
+#pegboardGame .peg-center{padding:clamp(12px,3vw,26px);margin-top:12px;text-align:center;min-width:0}
+#pegboardGame .peg-phase{min-height:2.8em;display:flex;align-items:center;justify-content:center;line-height:1.45;font-size:clamp(19px,3vw,25px);font-weight:900;word-break:keep-all;color:#29395e;margin:0 0 6px}
+#pegboardGame .peg-status{font-weight:800;min-height:1.6em;margin:0 0 10px;font-size:clamp(16px,2.8vw,20px)}
+#pegboardGame .peg-grid{display:grid;gap:clamp(5px,1vw,10px);width:min(100%,var(--peg-max,480px));margin:0 auto;min-width:0}
+#pegboardGame .peg-cell{min-width:0;aspect-ratio:1;display:flex;align-items:center;justify-content:center;padding:0;border:2px solid #7180a0;background:#fff;border-radius:8px;color:#243b6b;font-size:clamp(20px,5vw,36px);font-weight:950;touch-action:manipulation;cursor:pointer}
+#pegboardGame .peg-cell:disabled{opacity:1;cursor:default}
+#pegboardGame .peg-cell.lit{background:#235cdd;border-color:#1745b3}
+#pegboardGame .peg-cell.chosen{background:#d4e3ff;border-color:#235cdd}
+#pegboardGame .peg-cell.correct{background:#dcfce7;border-color:#15803d;color:#166534}
+#pegboardGame .peg-cell.solution{background:#d4e3ff;border-color:#235cdd}
+#pegboardGame .peg-detail{min-height:1.6em;font-size:18px;font-weight:800;line-height:1.5;word-break:keep-all;margin:12px 0 4px;overflow-wrap:anywhere}
+#pegboardGame .peg-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:10px}
+#pegboardGame .peg-actions[hidden],#pegboardGame [hidden]{display:none!important}
+#pegboardGame .peg-actions .primary{min-width:min(220px,100%)}
+#pegboardGame .peg-result{font-size:clamp(24px,5vw,36px);font-weight:950;color:#243b6b;margin:8px 0}
+#pegboardGame #pegLeave{background:#243b6b!important;color:white!important;font-weight:950;min-height:50px;min-width:84px}
+@media(max-width:600px){#pegboardGame .top .info{justify-content:space-between!important}#pegboardGame .peg-cell{border-radius:5px}#pegboardGame .peg-grid{gap:5px}#pegboardGame .peg-center{padding:12px}}
+
 </style>
 </head>
 <body>
@@ -423,16 +502,31 @@ button,input{font-size:18px}
 <section id="home" class="screen active"><div class="wrap card hero">
   <div class="logo"><i class="r"></i><i class="y"></i><i class="p"></i><i class="b"></i></div>
   <h1>재활프로그램 개발</h1>
-  <button class="primary" onclick="show('nickname')">게임 시작하기</button>
+  <button class="primary" onclick="show('programIntro')">게임 시작하기</button>
   <div style="margin-top:22px;font-size:16px;font-weight:800;color:#7180a0;line-height:1.8">20222079 강인구<br>20222997 배 건</div>
   <button class="secondary" style="margin-left:8px" onclick="openRanking('pattern')">🏆 랭킹보드</button>
+</div></section>
+
+<section id="programIntro" class="screen" aria-labelledby="programIntroTitle"><div class="wrap card intro-wrap">
+  <h2 id="programIntroTitle" class="title">프로그램 안내</h2>
+  <div class="intro-panel">
+    <h3>🎯 게임의 목적</h3>
+    <p>다양한 기억력 게임을 통해 단기기억력, 시각적 기억력과 주의집중력을 훈련하는 것을 목표로 합니다.</p>
+  </div>
+  <div class="intro-panel">
+    <h3>👥 이용 대상</h3>
+    <p>기억력과 주의집중력 훈련이 필요한 아동, 성인, 노인 및 인지기능이 저하된 분들을 대상으로 합니다.</p>
+    <p>자신에게 맞는 난이도를 선택하여 이용할 수 있습니다.</p>
+  </div>
+  <p class="intro-note">이 프로그램은 인지훈련을 돕기 위한 것으로, 진단이나 전문적인 평가를 대신하지 않습니다.</p>
+  <div class="actions intro-actions"><button class="primary" onclick="show('nickname')">확인했습니다</button><button class="secondary" onclick="show('home')">메인으로</button></div>
 </div></section>
 
 <section id="nickname" class="screen"><div class="wrap card" style="padding:40px;max-width:620px;text-align:center">
   <div class="title">닉네임을 입력하세요</div>
   <div class="sub">닉네임을 입력한 뒤 플레이할 게임을 선택합니다.</div>
   <input id="nicknameInput" maxlength="12" placeholder="닉네임 (최대 12자)" style="width:100%;margin:25px 0;padding:16px;border:2px solid #e1e9f6;border-radius:14px;font-size:18px;text-align:center">
-  <br><button class="primary" onclick="saveNicknameAndGo()">게임 선택</button><button class="secondary" style="margin-left:8px" onclick="show('home')">취소</button>
+  <br><button class="primary" onclick="saveNicknameAndGo()">게임 선택</button><button class="secondary" style="margin-left:8px" onclick="show('programIntro')">뒤로</button>
 </div></section>
 
 <section id="gameSelect" class="screen"><div class="wrap card" style="padding:40px;max-width:940px">
@@ -444,6 +538,7 @@ button,input{font-size:18px}
     <button class="game-card" onclick="selectGame('object')"><div class="game-icon">🧺</div><strong>사라진 물건 찾기</strong><p>테이블 위 물건을 기억한 뒤 사라진 물건을 선택하는 기억력 게임입니다.</p></button>
     <button class="game-card" onclick="selectGame('hwatu')"><div class="game-icon">🎴</div><strong>화투패 기억하기</strong><p>보여준 화투패를 기억한 뒤 선택지에서 같은 패를 고르는 게임입니다.</p></button>
     <button class="game-card" onclick="selectGame('cube')"><div class="game-icon">🧊🔨</div><strong>큐브 조각하기</strong><p>목표 3D 큐브 모양을 보고 필요 없는 블록을 제거해 똑같은 형태로 만드는 게임입니다.</p></button>
+    <button class="game-card" onclick="selectGame('pegboard')"><div class="game-icon">🔢</div><strong>순서 기억 페그보드</strong><p>색이 켜진 칸의 위치와 순서를 기억하고 같은 순서대로 누르는 게임입니다.</p></button>
   </div>
   <div class="actions"><button class="secondary" onclick="show('nickname')">← 닉네임 변경</button><button class="secondary" onclick="openRanking('pattern')">🏆 랭킹보드</button><button class="secondary" onclick="show('home')">메인으로</button></div>
 </div></section>
@@ -470,6 +565,7 @@ button,input{font-size:18px}
     <button id="rankingCubeTab" class="ranking-game-tab" onclick="setRankingGame('cube')">🧊 블록깎기</button>
     <button id="rankingObjectTab" class="ranking-game-tab" onclick="setRankingGame('object')">🧺 사라진 물건</button>
     <button id="rankingHwatuTab" class="ranking-game-tab" onclick="setRankingGame('hwatu')">🎴 화투패</button>
+    <button id="rankingPegboardTab" class="ranking-game-tab" onclick="setRankingGame('pegboard')">🔢 페그보드</button>
   </div>
   <div id="rankingTitle" class="title">🏆 색맞추기 랭킹보드</div>
   <div id="rankingSub" class="sub">난이도를 선택하면 해당 난이도의 점수 순위가 표시됩니다.</div>
@@ -527,7 +623,7 @@ button,input{font-size:18px}
       <div class="cube-panel cube-focus-panel">
         <h3>🔨 내 큐브</h3>
         <canvas id="cubeWorkCanvas" class="cube-canvas cube-rotatable" width="620" height="460"></canvas>
-        <div class="cube-note">드래그해서 회전 · 짧게 클릭/터치하면 블록 제거</div>
+        <div id="cubeWorkNote" class="cube-note">드래그해서 회전 · 짧게 클릭/터치하면 블록 제거</div>
       </div>
     </div>
 
@@ -563,12 +659,28 @@ button,input{font-size:18px}
   <aside class="card side current-problem-side"><h3>🎯 현재 문제</h3><div id="hwatuSideAction" class="current-problem-action"></div><p id="hwatuStatus">제시된 화투패의 모양과 이름을 함께 기억해보세요.</p></aside></div>
 </div></section>
 
+<section id="pegboardGame" class="screen"><div class="wrap">
+  <div class="card top"><div class="brand">🔢 순서 기억 페그보드 <span id="pegBadge" class="badge">쉬움</span></div><div class="info"><span>문제 <b id="pegQn">1</b>/10</span><span>점수 <b id="pegScore">0</b></span><button id="pegLeave" class="secondary" onclick="leavePegboardGame()">로비</button></div></div>
+  <div class="progress"><div id="pegPg" style="width:10%"></div></div>
+  <main class="card peg-center">
+    <div id="pegPhase" class="peg-phase" role="status" aria-live="polite">색이 나타나는 순서를 기억하세요!</div>
+    <div id="pegStatus" class="peg-status" aria-live="off"></div>
+    <div id="pegGrid" class="peg-grid" aria-label="순서 기억 게임판"></div>
+    <div id="pegDetail" class="peg-detail"></div>
+    <div id="pegResult" class="peg-result" hidden></div>
+    <div id="pegNextActions" class="peg-actions" hidden><button id="pegNext" class="primary" onclick="nextPegboardQuestion()">다음 문제</button></div>
+    <div id="pegFinalActions" class="peg-actions" hidden><button class="primary" onclick="restartPegboard()">다시 플레이</button><button class="secondary" onclick="leavePegboardGame()">난이도 변경</button><button class="secondary" onclick="openPegboardRanking()">🏆 랭킹 보기</button><button class="secondary" onclick="show('gameSelect')">게임 선택</button></div>
+    <p id="pegSaveStatus" class="peg-detail" hidden role="status"></p>
+  </main>
+</div></section>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 
 /* ================= 큐브 조각하기 ================= */
 const cubeConfig={
-  easy:{label:'쉬움',removeMin:3,removeMax:4,time:60,freeRotate:false},
+  veryEasy:{label:'매우 쉬움',removeMin:2,removeMax:2,time:60,freeRotate:false,fixedView:true},
+  easy:{label:'쉬움',removeMin:3,removeMax:4,time:60,freeRotate:false,fixedView:true},
   normal:{label:'보통',removeMin:5,removeMax:6,time:60,freeRotate:false},
   hard:{label:'어려움',removeMin:7,removeMax:8,time:60,freeRotate:true},
   extreme:{label:'매우 어려움',removeMin:9,removeMax:11,time:60,freeRotate:true}
@@ -606,6 +718,8 @@ for(let x=0;x<3;x++){
     }
   }
 }
+
+function cubeFixedView(){return !!cubeConfig[cubeDifficulty].fixedView;}
 
 function cubeRand(min,max){
   return Math.floor(Math.random()*(max-min+1))+min;
@@ -869,7 +983,7 @@ function updateCubeProgress(){
   document.getElementById('cubeUndoBtn').disabled=!cubeRunning||cubeHistory.length===0;
 
   const cfg=cubeConfig[cubeDifficulty];
-  document.getElementById('cubeView').textContent=cfg.freeRotate?'360° 자유 회전':'좌우 회전';
+  document.getElementById('cubeView').textContent=cfg.fixedView?'시점 고정':(cfg.freeRotate?'360° 자유 회전':'좌우 회전');
 }
 
 function makeCubeTarget(count){
@@ -880,7 +994,10 @@ function makeCubeTarget(count){
 
   /* 쉬움·보통은 상하 회전이 없어서 아래면 정중앙 블록을 직접 깎기 어렵다.
      따라서 목표 문제 생성 시 아래면 중앙(1,0,1)은 절대 제거 대상이 되지 않게 한다. */
-  if(cubeDifficulty==='easy'||cubeDifficulty==='normal'){
+  if(cubeFixedView()){
+    // 고정 시점(-0.58, 0.43)에서 보이는 +X,+Y,+Z 면만 사용합니다.
+    candidates=candidates.filter(k=>{const [x,y,z]=cubeParse(k);return x===2||y===2||z===2;});
+  }else if(cubeDifficulty==='normal'){
     const unreachableBottomCenter=cubeKey(1,0,1);
     candidates=candidates.filter(k=>k!==unreachableBottomCenter);
   }
@@ -907,6 +1024,7 @@ function resetCubeView(){
 /* 암기 화면과 다른 방향에서 플레이가 시작되도록 랜덤 회전 */
 function randomizeCubePlayView(){
   stopCubeInertia();
+  if(cubeFixedView()){resetCubeView();return;}
 
   const cfg=cubeConfig[cubeDifficulty];
   const previousYaw=cubeYaw;
@@ -971,13 +1089,15 @@ function setupCubeRound(){
 
   resetCubeView();
   makeCubeTarget(removeCount);
+  document.getElementById('cubeGame').classList.toggle('cube-fixed-view',cubeFixedView());
+  document.getElementById('cubeWorkNote').textContent=cubeFixedView()?'제거할 블록을 짧게 클릭하거나 터치하세요.':'드래그해서 회전 · 짧게 클릭/터치하면 블록 제거';
 
   document.getElementById('cubeRoundLabel').textContent=cubeRound+'판 / 3판';
   document.getElementById('cubeBadge').textContent=c.label+' · '+removeCount+'개 조각';
   document.getElementById('cubeTimerLabel').textContent='암기 10초';
   document.getElementById('cubePhase').textContent='목표 큐브를 10초 동안 암기하세요!';
   document.getElementById('cubeMemoryNote').textContent='10초 동안 색과 모양을 함께 자세히 기억하세요.';
-  document.getElementById('cubeStatus').textContent=c.freeRotate
+  document.getElementById('cubeStatus').textContent=c.fixedView?'보이는 세 면의 색과 모양을 기억하세요.':c.freeRotate
     ? '목표 큐브를 자유롭게 돌려보면서 모양을 기억하세요.'
     : '목표 큐브를 좌우로 돌려보면서 모양을 기억하세요.';
 
@@ -1042,7 +1162,7 @@ function startCubePlay(){
   document.getElementById('cubeTimerLabel').textContent='60초';
 
   const cfg=cubeConfig[cubeDifficulty];
-  document.getElementById('cubeStatus').textContent=cfg.freeRotate
+  document.getElementById('cubeStatus').textContent=cfg.fixedView?'기억한 모양대로 필요 없는 블록을 짧게 클릭하거나 터치하세요.':cfg.freeRotate
     ? '자유롭게 회전하면서 필요 없는 블록을 짧게 클릭/터치해서 제거하세요.'
     : '좌우로 회전하면서 필요 없는 블록을 짧게 클릭/터치해서 제거하세요.';
 
@@ -1124,6 +1244,7 @@ function stopCubeInertia(){
 
 function startCubeInertia(vYaw,vPitch){
   stopCubeInertia();
+  if(cubeFixedView())return;
 
   const freeRotate=cubeConfig[cubeDifficulty].freeRotate;
   let vy=vYaw;
@@ -1202,6 +1323,7 @@ function setupCubeInteraction(canvas,isWork){
 
     if(moved){
       e.preventDefault();
+      if(cubeFixedView())return;
 
       const freeRotate=cubeConfig[cubeDifficulty].freeRotate;
       const yawDelta=dx*0.010;
@@ -1235,7 +1357,7 @@ function setupCubeInteraction(canvas,isWork){
     if(!cancelled){
       if(isWork&&!moved&&cubeRunning&&!cubeReviewMode){
         handleCubeTap(canvas,e.clientX,e.clientY);
-      }else if(moved){
+      }else if(moved&&!cubeFixedView()){
         startCubeInertia(velocityYaw*0.72,velocityPitch*0.72);
       }
     }
@@ -1248,6 +1370,7 @@ function setupCubeInteraction(canvas,isWork){
 
   canvas.addEventListener('keydown',e=>{
     if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;
+    if(cubeFixedView()){e.preventDefault();return;}
     const canRotate=cubeReviewMode||(isWork?cubeRunning:cubeMemoryRunning);
     if(!canRotate)return;
 
@@ -1318,14 +1441,14 @@ async function finishCube(success){
     cubeReviewMode=true;
 
     document.getElementById('cubePhase').textContent='시간 종료! 정답을 확인하세요.';
-    document.getElementById('cubeStatus').textContent='왼쪽 목표 큐브와 오른쪽 내 큐브를 드래그해보세요. 두 큐브가 같은 방향으로 함께 회전합니다.';
+    document.getElementById('cubeStatus').textContent=cubeFixedView()?'왼쪽 목표 큐브와 오른쪽 내 큐브를 비교해보세요.':'왼쪽 목표 큐브와 오른쪽 내 큐브를 드래그해보세요. 두 큐브가 같은 방향으로 함께 회전합니다.';
     document.getElementById('cubeTimerLabel').textContent='0초';
 
     document.getElementById('cubeMemoryPanel').style.display='inline-block';
     document.getElementById('cubePlayPanel').style.display='inline-block';
     document.getElementById('cubeMemoryPanel').classList.add('cube-review-side');
     document.getElementById('cubePlayPanel').classList.add('cube-review-side');
-    document.getElementById('cubeMemoryNote').textContent='✅ 정답 큐브입니다. 어느 쪽 큐브를 드래그해도 두 큐브가 같이 회전합니다.';
+    document.getElementById('cubeMemoryNote').textContent=cubeFixedView()?'✅ 정답 큐브입니다. 내 큐브와 비교해보세요.':'✅ 정답 큐브입니다. 어느 쪽 큐브를 드래그해도 두 큐브가 같이 회전합니다.';
 
     roundSummary=
       '<div style="font-size:22px;font-weight:900">⏰ '+cubeRound+'판 시간 종료</div>'+
@@ -1468,7 +1591,8 @@ function renderDifficultyScreen(){
     kicker.textContent='CUBE CARVING';
     sub.textContent='같은 난이도로 3판을 플레이합니다. 각 판은 목표 암기 10초 + 조각 제한시간 60초이며, 3판 합계가 랭킹에 기록됩니다.';
     box.innerHTML=`
-      <button onclick="startCube('easy')"><div class="num">3~4</div><strong>쉬움</strong><small>제거 블록 · 좌우 회전 · 60초</small></button>
+      <button onclick="startCube('veryEasy')"><div class="num">2개</div><strong>매우 쉬움</strong><small>제거 블록 · 시점 고정 · 60초</small></button>
+      <button onclick="startCube('easy')"><div class="num">3~4</div><strong>쉬움</strong><small>제거 블록 · 시점 고정 · 60초</small></button>
       <button onclick="startCube('normal')"><div class="num">5~6</div><strong>보통</strong><small>제거 블록 · 좌우 회전 · 60초</small></button>
       <button onclick="startCube('hard')"><div class="num">7~8</div><strong>어려움</strong><small>제거 블록 · 자유 회전 · 60초</small></button>
       <button onclick="startCube('extreme')"><div class="num">9~11</div><strong>매우 어려움</strong><small>제거 블록 · 자유 회전 · 60초</small></button>`;
@@ -1597,12 +1721,14 @@ function updateRankingGameUI(){
   document.getElementById('rankingCubeTab').classList.toggle('selected',rankingGame==='cube');
   document.getElementById('rankingObjectTab').classList.toggle('selected',rankingGame==='object');
   document.getElementById('rankingHwatuTab').classList.toggle('selected',rankingGame==='hwatu');
+  document.getElementById('rankingPegboardTab').classList.toggle('selected',rankingGame==='pegboard');
 
   const titles={
     pattern:'🏆 색맞추기 랭킹보드',
     cube:'🏆 블록깎기 랭킹보드',
     object:'🏆 사라진 물건 찾기 랭킹보드',
-    hwatu:'🏆 화투패 기억하기 랭킹보드'
+    hwatu:'🏆 화투패 기억하기 랭킹보드',
+    pegboard:'🏆 순서 기억 페그보드 랭킹보드'
   };
   document.getElementById('rankingTitle').textContent=titles[rankingGame]||titles.pattern;
 
@@ -1610,6 +1736,8 @@ function updateRankingGameUI(){
     document.getElementById('rankingSub').textContent='같은 난이도로 3판을 플레이한 합계 점수(최대 300점) 순위입니다.';
   }else if(rankingGame==='object'){
     document.getElementById('rankingSub').textContent='10문제 총점(최대 1,000점) 기준 사라진 물건 찾기 순위입니다.';
+  }else if(rankingGame==='pegboard'){
+    document.getElementById('rankingSub').textContent='10문제 총점(최대 1,000점) 기준 순서 기억 페그보드 순위입니다.';
   }else if(rankingGame==='hwatu'){
     document.getElementById('rankingSub').textContent='10문제 총점(최대 1,000점) 기준 화투패 기억하기 순위입니다.';
   }else{
@@ -1645,7 +1773,7 @@ function setRankingDifficulty(difficulty){
 
 async function renderRankings(){
   const el=document.getElementById('rankingTable');
-  const gameNames={pattern:'색맞추기',cube:'블록깎기',object:'사라진 물건 찾기',hwatu:'화투패 기억하기'};
+  const gameNames={pattern:'색맞추기',cube:'블록깎기',object:'사라진 물건 찾기',hwatu:'화투패 기억하기',pegboard:'순서 기억 페그보드'};
   const gameName=gameNames[rankingGame]||'색맞추기';
 
   el.innerHTML='<div style="padding:35px;text-align:center;color:#7180a0">'+escapeHtml(gameName+' · '+rankingDifficulty)+' 랭킹을 불러오는 중입니다...</div>';
@@ -1719,7 +1847,7 @@ async function renderRankings(){
     }
   }catch(error){
     console.error(error);
-    const needsPatch=(rankingGame==='cube'||rankingGame==='object'||rankingGame==='hwatu');
+    const needsPatch=(rankingGame==='cube'||rankingGame==='object'||rankingGame==='hwatu'||rankingGame==='pegboard');
     const hint=needsPatch
       ?'<br><span style="font-size:13px">처음 한 번은 함께 제공한 Supabase SQL 패치를 실행해야 합니다.</span>'
       :'';
@@ -1731,7 +1859,7 @@ async function resetRankings(){
   const pw=window.prompt('전체 게임 랭킹을 초기화할 비밀번호를 입력하세요.');
   if(pw===null)return;
   if(pw!=='6249'){alert('비밀번호가 올바르지 않습니다.');return}
-  if(!window.confirm('색맞추기, 블록깎기, 사라진 물건, 화투패 랭킹의 모든 기록을 삭제할까요? 삭제하면 복구할 수 없습니다.'))return;
+  if(!window.confirm('색맞추기, 블록깎기, 사라진 물건, 화투패, 페그보드 랭킹의 모든 기록을 삭제할까요? 삭제하면 복구할 수 없습니다.'))return;
 
   try{
     const {error}=await supabaseClient.rpc('reset_all_rankings',{admin_password:pw});
@@ -1967,7 +2095,8 @@ renderDifficultyScreen=function(){
     kicker.textContent='CUBE CARVING';
     sub.textContent='같은 난이도로 3판을 플레이합니다. 각 판은 목표 암기 10초 + 조각 제한시간 60초이며, 3판 합계가 랭킹에 기록됩니다.';
     box.innerHTML=`
-      <button onclick="startCube('easy')"><div class="num">3~4</div><strong>쉬움</strong><small>제거 블록 · 좌우 회전 · 60초</small></button>
+      <button onclick="startCube('veryEasy')"><div class="num">2개</div><strong>매우 쉬움</strong><small>제거 블록 · 시점 고정 · 60초</small></button>
+      <button onclick="startCube('easy')"><div class="num">3~4</div><strong>쉬움</strong><small>제거 블록 · 시점 고정 · 60초</small></button>
       <button onclick="startCube('normal')"><div class="num">5~6</div><strong>보통</strong><small>제거 블록 · 좌우 회전 · 60초</small></button>
       <button onclick="startCube('hard')"><div class="num">7~8</div><strong>어려움</strong><small>제거 블록 · 자유 회전 · 60초</small></button>
       <button onclick="startCube('extreme')"><div class="num">9~11</div><strong>매우 어려움</strong><small>제거 블록 · 자유 회전 · 60초</small></button>`;
@@ -2044,7 +2173,14 @@ let objectShown=[],objectMissing=[],objectOptions=[],objectSelected=[];
 function objectCard(item,cls=''){return `<div class="object-card ${cls}"><div class="emoji">${item.emoji}</div><div class="label">${item.name}</div></div>`}
 function renderObjectBoard(items,mode){
   const missingNames=new Set(objectMissing.map(x=>x.name));
-  document.getElementById('objectBoard').innerHTML=items.map(it=>objectCard(it,mode==='review'&&missingNames.has(it.name)?'correct-target':'' )).join('');
+  const stable=objectDifficulty==='veryEasy'||objectDifficulty==='easy';
+  const board=document.getElementById('objectBoard');
+  if(stable&&mode==='question'){
+    // Keep the original card slots; hidden slots contain no item image or label.
+    board.innerHTML=objectShown.map(it=>missingNames.has(it.name)?'<div class="object-card object-empty-slot" aria-hidden="true"></div>':objectCard(it)).join('');
+  }else{
+    board.innerHTML=items.map(it=>objectCard(it,mode==='review'&&missingNames.has(it.name)?'correct-target':'' )).join('');
+  }
 }
 function renderObjectChoices(disabled){
   const wrap=document.getElementById('objectChoices');
@@ -2052,7 +2188,7 @@ function renderObjectChoices(disabled){
   wrap.innerHTML=objectOptions.map(it=>`<button class="memory-choice" data-name="${it.name}" ${disabled?'disabled':''} onclick="toggleObjectChoice('${it.name}')"><div class="emoji" style="font-size:38px;display:block;margin-bottom:6px">${it.emoji}</div>${it.name}</button>`).join('');
   document.getElementById('objectSubmitWrap').innerHTML=`<button id="objectSubmitBtn" class="primary" onclick="submitObjectAnswer()" disabled>정답 확인</button>`;
 }
-function startObject(level){objectDifficulty=level;objectQ=0;objectScore=0;objectRight=0;document.getElementById('objectBadge').textContent=objectConfig[level].label;show('objectGame');nextObjectQuestion()}
+function startObject(level){objectDifficulty=level;const screen=document.getElementById('objectGame');screen.classList.toggle('object-stable-layout',level==='veryEasy'||level==='easy');screen.dataset.optionCount=String(objectConfig[level].optionCount);objectQ=0;objectScore=0;objectRight=0;document.getElementById('objectBadge').textContent=objectConfig[level].label;show('objectGame');nextObjectQuestion()}
 function leaveObjectGame(){clearInterval(objectTimer);clearInterval(objectAnswerTimer);show('difficulty')}
 function nextObjectQuestion(){
   clearInterval(objectTimer);clearInterval(objectAnswerTimer);
@@ -2077,7 +2213,9 @@ function nextObjectQuestion(){
 function beginObjectAnswer(){
   const missingNames=new Set(objectMissing.map(x=>x.name));
   renderObjectBoard(objectShown.filter(x=>!missingNames.has(x.name)),'question');
-  renderObjectChoices(false);
+  if(objectDifficulty==='veryEasy'||objectDifficulty==='easy'){
+    document.querySelectorAll('#objectChoices .memory-choice').forEach(btn=>{btn.disabled=false;});
+  }else{renderObjectChoices(false);}
   objectSelected=[];
   document.getElementById('objectPhase').textContent='사라진 물건을 모두 고르세요!';
   document.getElementById('objectStatus').textContent='10초 안에 사라진 물건을 모두 선택하세요.';
@@ -2391,7 +2529,7 @@ createFruit=function(type){
   let top=50,fontSize=44,duration=4800,verticalShift=0;
 
   if(fruitDifficulty==='veryEasy'||fruitDifficulty==='easy'){
-    top=50;fontSize=44;duration=4800;verticalShift=0;
+    top=50;fontSize=fruitDifficulty==='veryEasy'?66:57.2;duration=4800;verticalShift=0;
   }else if(fruitDifficulty==='middle'){
     top=rand(44,56);fontSize=rand(41,47);duration=rand(3300,4100);verticalShift=0;
   }else if(fruitDifficulty==='normal'){
@@ -2544,7 +2682,8 @@ renderDifficultyScreen=function(){
     kicker.textContent='CUBE CARVING';
     sub.textContent='같은 난이도로 3판을 플레이합니다.';
     box.innerHTML=`
-      <button onclick="startCube('easy')"><div class="num">3~4</div><strong>쉬움</strong><small>제거 블록 · 좌우 회전 · 60초</small></button>
+      <button onclick="startCube('veryEasy')"><div class="num">2개</div><strong>매우 쉬움</strong><small>제거 블록 · 시점 고정 · 60초</small></button>
+      <button onclick="startCube('easy')"><div class="num">3~4</div><strong>쉬움</strong><small>제거 블록 · 시점 고정 · 60초</small></button>
       <button onclick="startCube('normal')"><div class="num">5~6</div><strong>보통</strong><small>제거 블록 · 좌우 회전 · 60초</small></button>
       <button onclick="startCube('hard')"><div class="num">7~8</div><strong>어려움</strong><small>제거 블록 · 자유 회전 · 60초</small></button>
       <button onclick="startCube('extreme')"><div class="num">9~11</div><strong>매우 어려움</strong><small>제거 블록 · 자유 회전 · 60초</small></button>`;
@@ -2563,7 +2702,7 @@ renderRankingFilters=function(){
       ['어려움','어려움 · 7×7'],
       ['매우 어려움','매우 어려움 · 9×9']
     ];
-  }else if(rankingGame==='object'){
+  }else if(rankingGame==='object'||rankingGame==='cube'){
     labels=[
       ['매우 쉬움','매우 쉬움'],
       ['쉬움','쉬움'],
@@ -2585,6 +2724,146 @@ renderRankingFilters=function(){
   ).join('');
 };
 
+
+
+/* V14: 순서 기억 페그보드. 기존 다섯 게임과 독립된 상태/타이머. */
+const pegConfig={
+  easy:{label:'쉬움',size:3,count:2},
+  normal:{label:'보통',size:4,count:3},
+  hard:{label:'어려움',size:5,count:4},
+  extreme:{label:'매우 어려움',size:6,count:5}
+};
+const pegTotalQuestions=10, pegOnMs=2000, pegGapMs=1000, pegLimitMs=60000;
+const pegEl=id=>document.getElementById(id);
+let pegLevel='easy',pegQuestion=0,pegScore=0,pegRight=0,pegSeq=[],pegAnswers=[],pegCells=[],pegPhase='idle',pegTimers=[],pegGeneration=0,pegAnswerStart=0,pegPendingSave=null;
+function pegCancelTimers(){
+  pegGeneration++;pegTimers.forEach(clearTimeout);pegTimers=[];
+}
+function pegLater(fn,ms){
+  const generation=pegGeneration;
+  const id=setTimeout(()=>{pegTimers=pegTimers.filter(t=>t!==id);if(generation===pegGeneration)fn()},ms);
+  pegTimers.push(id);
+}
+function pegElapsed(){return Math.max(0,(performance.now()-pegAnswerStart)/1000)}
+function pegPoints(elapsed,correct){return correct&&elapsed<60?Math.max(0,100-Math.max(0,Math.floor(elapsed)-10)):0}
+function startPegboard(level){
+  if(!pegConfig[level])return;
+  if(!nickname){show('nickname');return}
+  pegCancelTimers();pegLevel=level;pegQuestion=0;pegScore=0;pegRight=0;pegPhase='idle';pegPendingSave=null;
+  selectedGame='pegboard';
+  pegEl('pegBadge').textContent=pegConfig[level].label+' · '+pegConfig[level].size+'×'+pegConfig[level].size;
+  show('pegboardGame');nextPegboardQuestion();
+}
+function nextPegboardQuestion(){
+  if(pegPhase!=='idle'&&pegPhase!=='review')return;
+  if(pegQuestion>=pegTotalQuestions){finishPegboardGame();return}
+  pegCancelTimers();pegQuestion++;pegPhase='show';pegAnswers=[];
+  const cfg=pegConfig[pegLevel],grid=pegEl('pegGrid');
+  pegSeq=shuffle(Array.from({length:cfg.size*cfg.size},(_,i)=>i)).slice(0,cfg.count);
+  grid.style.gridTemplateColumns=`repeat(${cfg.size},minmax(0,1fr))`;
+  grid.style.setProperty('--peg-max',Math.min(480,cfg.size*120)+'px');
+  grid.hidden=false;grid.replaceChildren();
+  pegCells=Array.from({length:cfg.size*cfg.size},(_,i)=>{
+    const b=document.createElement('button');b.type='button';b.className='peg-cell';b.disabled=true;
+    b.setAttribute('aria-label',`${Math.floor(i/cfg.size)+1}행 ${i%cfg.size+1}열`);
+    b.onclick=()=>pickPegboard(i);grid.append(b);return b;
+  });
+  pegEl('pegQn').textContent=pegQuestion;pegEl('pegScore').textContent=pegScore;
+  pegEl('pegPg').style.width=(pegQuestion/pegTotalQuestions*100)+'%';
+  pegEl('pegNextActions').hidden=true;pegEl('pegFinalActions').hidden=true;pegEl('pegResult').hidden=true;pegEl('pegSaveStatus').hidden=true;
+  pegEl('pegPhase').textContent='색이 나타나는 순서를 기억하세요!';
+  pegEl('pegStatus').textContent=`기억할 칸 ${cfg.count}개`;
+  pegEl('pegDetail').textContent='';
+  // 첫 칸을 보여주기 전에 0.5초 준비 시간. 이후 2초 표시, 1초 빈칸.
+  function flash(index){
+    if(pegPhase!=='show')return;
+    pegEl('pegStatus').textContent=`기억하세요 (${index+1}/${cfg.count})`;
+    const cell=pegCells[pegSeq[index]];cell.classList.add('lit');
+    pegLater(()=>{
+      cell.classList.remove('lit');
+      if(index+1===cfg.count){beginPegboardAnswer();return}
+      pegEl('pegStatus').textContent='다음 칸 대기 중';
+      pegLater(()=>flash(index+1),pegGapMs);
+    },pegOnMs);
+  }
+  pegLater(()=>flash(0),500);
+}
+function beginPegboardAnswer(){
+  pegPhase='answer';pegAnswerStart=performance.now();
+  pegEl('pegPhase').textContent='기억한 순서대로 칸을 눌러주세요!';
+  pegEl('pegDetail').textContent=`선택 0 / ${pegSeq.length}`;
+  pegCells.forEach(b=>b.disabled=false);pegTick();
+}
+function pegTick(){
+  if(pegPhase!=='answer')return;
+  const remaining=Math.max(0,Math.ceil((pegLimitMs-(performance.now()-pegAnswerStart))/1000));
+  pegEl('pegStatus').textContent=`남은 시간 ${remaining}초`;
+  if(!remaining){reviewPegboard(true);return}
+  pegLater(pegTick,100);
+}
+function pickPegboard(i){
+  if(pegPhase!=='answer')return;
+  if(pegElapsed()>=60){reviewPegboard(true);return}
+  if(pegAnswers.includes(i))return;
+  pegAnswers.push(i);const b=pegCells[i];b.textContent=pegAnswers.length;b.classList.add('chosen');b.disabled=true;
+  pegEl('pegDetail').textContent=`선택 ${pegAnswers.length} / ${pegSeq.length}`;
+  if(pegAnswers.length===pegSeq.length)reviewPegboard(false);
+}
+function reviewPegboard(timeout){
+  if(pegPhase!=='answer')return;
+  const elapsed=pegElapsed();timeout=timeout||elapsed>=60;
+  pegCancelTimers();pegPhase='review';
+  const matches=pegSeq.filter((v,i)=>pegAnswers[i]===v).length;
+  const correct=!timeout&&matches===pegSeq.length;
+  const points=pegPoints(elapsed,correct);
+  pegScore+=points;if(correct)pegRight++;
+  pegEl('pegScore').textContent=pegScore;
+  pegEl('pegPhase').textContent=timeout?'시간 초과!':correct?'정답입니다!':'오답입니다. 정답 순서를 확인하세요.';
+  pegEl('pegStatus').textContent=`이번 문제 ${points}점 · ${Math.min(60,elapsed).toFixed(1)}초`;
+  pegEl('pegDetail').textContent=`순서 일치 ${matches}/${pegSeq.length} · 아래 숫자는 정답 순서입니다.`;
+  pegCells.forEach(b=>{b.disabled=true;b.className='peg-cell';b.textContent=''});
+  pegSeq.forEach((v,i)=>{pegCells[v].textContent=i+1;pegCells[v].classList.add(correct?'correct':'solution')});
+  pegEl('pegNext').textContent=pegQuestion===pegTotalQuestions?'결과 보기':'다음 문제';pegEl('pegNextActions').hidden=false;
+}
+async function finishPegboardGame(){
+  if(pegPhase!=='review'||pegQuestion!==pegTotalQuestions)return;
+  pegCancelTimers();pegPhase='done';const generation=pegGeneration;
+  pegEl('pegGrid').hidden=true;pegEl('pegNextActions').hidden=true;pegEl('pegFinalActions').hidden=false;
+  pegEl('pegPhase').textContent='게임 완료!';pegEl('pegStatus').textContent=`정답 ${pegRight}/${pegTotalQuestions} · 정답률 ${pegRight*10}%`;
+  pegEl('pegDetail').textContent=nickname+' · '+pegConfig[pegLevel].label;
+  pegEl('pegResult').textContent=`총점 ${pegScore} / 1000점`;pegEl('pegResult').hidden=false;
+  pegEl('pegSaveStatus').hidden=false;pegEl('pegSaveStatus').textContent='랭킹 저장 중…';
+  const args={p_nickname:nickname,p_difficulty:pegConfig[pegLevel].label,p_score:pegScore,p_accuracy:pegRight*10};
+  pegPendingSave=(async()=>{
+    try{
+      const {error}=await supabaseClient.rpc('save_best_pegboard_ranking',args);if(error)throw error;
+      if(pegGeneration===generation)pegEl('pegSaveStatus').textContent='최고 기록 반영 완료';
+    }catch(error){console.error(error);if(pegGeneration===generation)pegEl('pegSaveStatus').textContent='랭킹 저장 실패 · Supabase V14 SQL 적용 및 인터넷 연결을 확인해주세요.'}
+  })();
+  await pegPendingSave;
+}
+function leavePegboardGame(){pegCancelTimers();pegPhase='idle';show('difficulty')}
+function restartPegboard(){startPegboard(pegLevel)}
+async function openPegboardRanking(){
+  const difficulty=pegConfig[pegLevel].label,generation=pegGeneration;
+  if(pegPendingSave)await pegPendingSave;
+  if(pegGeneration===generation&&pegPhase==='done'&&pegEl('pegboardGame').classList.contains('active'))openRanking('pegboard',difficulty);
+}
+// Preserve original screen routing for existing games.
+const pegPreviousInstruction=setInstruction;
+setInstruction=function(game){
+  if(game!=='pegboard')return pegPreviousInstruction(game);
+  pegEl('instructionTitle').textContent='순서 기억 페그보드 · 플레이 방법';
+  pegEl('instructionText').innerHTML='① 파란색이 나타나는 칸의 <b>위치와 순서</b>를 기억하세요.<br>② 모든 색이 사라지면 <b>60초 안</b>에 같은 순서대로 칸을 누르세요.';
+};
+const pegPreviousDifficulty=renderDifficultyScreen;
+renderDifficultyScreen=function(){
+  if(selectedGame!=='pegboard')return pegPreviousDifficulty();
+  pegEl('difficultyKicker').textContent='SEQUENCE MEMORY';
+  pegEl('difficultySub').textContent='기억할 칸의 개수에 따라 난이도를 선택하세요.';
+  pegEl('difficultyOptions').innerHTML=Object.entries(pegConfig).map(([key,c])=>`<button onclick="startPegboard('${key}')"><div class="num">${c.size}×${c.size}</div><strong>${c.label}</strong><small>기억 ${c.count}개 · 60초</small></button>`).join('');
+};
+Object.assign(window,{startPegboard,nextPegboardQuestion,leavePegboardGame,restartPegboard,openPegboardRanking});
 
 /* v10 hotfix: inline onclick에서 새 게임 함수에 접근할 수 있도록 전역으로 공개 */
 window.startObject=startObject;
